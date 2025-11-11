@@ -1,0 +1,44 @@
+#include <stdio.h>
+#include <stdlib.h> 
+void copyFileContent(const char *sourcePath, const char *destinationPath) {
+    FILE *sourceFile, *destinationFile;
+    int ch; 
+    sourceFile = fopen(sourcePath, "r");
+    if (sourceFile == NULL) {
+        perror("Error opening source file for reading");
+        fprintf(stderr, "Could not open source file: %s\n", sourcePath);
+        return;
+    }
+    destinationFile = fopen(destinationPath, "w");
+    if (destinationFile == NULL) {
+        perror("Error opening destination file for writing");
+        fprintf(stderr, "Could not open destination file: %s\n", destinationPath);
+        fclose(sourceFile);
+        return;
+    }
+    while ((ch = fgetc(sourceFile)) != EOF) {
+        fputc(ch, destinationFile);
+    }
+    fclose(sourceFile);
+    fclose(destinationFile);
+   printf("\nSuccess! Content copied from '%s' to '%s'.\n", sourcePath, destinationPath);
+}
+int main() {
+    const char *sourceFileName = "input.txt";
+    const char *destFileName = "output.txt";
+    FILE *f;
+    f = fopen(sourceFileName, "w");
+    if (f == NULL) {
+        perror("Error creating input.txt");
+        return 1;
+    }
+    fprintf(f, "Line 1: This content will be copied.\n");
+    fprintf(f, "Line 2: File copy operation successful!\n");
+    fprintf(f, "Line 3: End of source file.\n");
+    fclose(f);
+    printf("Setup complete: Source file '%s' created with content.\n", sourceFileName);
+    copyFileContent(sourceFileName, destFileName);
+    printf("Check the file '%s' to see the copied content.\n", destFileName);
+
+    return 0;
+}
